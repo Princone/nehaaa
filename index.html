@@ -237,9 +237,7 @@ body {
   transform: translateY(-8px) scale(1.04);
 }
 
-.circle span {
-  font-size: 34px;
-}
+.circle span { font-size: 34px; }
 
 .circle small {
   font: 11px Arial;
@@ -356,7 +354,10 @@ video {
 
 <section id="intro" class="screen">
   <div class="card">
-    <div class="eyebrow">A little moment just for you</div>
+
+    <div class="eyebrow">
+      A little moment just for you
+    </div>
 
     <div class="clock">
       <span class="mark"></span>
@@ -370,7 +371,9 @@ video {
       <span class="pin"></span>
     </div>
 
-    <div class="date">12:00 AM · 01 JANUARY</div>
+    <div class="date">
+      12:00 AM · 01 JANUARY
+    </div>
 
     <h1 class="reveal" id="birthdayText">
       It's your birthday,<br>Madam Jii! ♡
@@ -380,16 +383,22 @@ video {
       Just a second, Nannalluu ♡
     </p>
 
-    <div class="loading"><span></span></div>
+    <div class="loading">
+      <span></span>
+    </div>
+
   </div>
 </section>
 
 <!-- HOME PAGE -->
 
 <section id="home" class="screen hidden">
+
   <div class="home">
 
-    <div class="eyebrow">Made with all my heart</div>
+    <div class="eyebrow">
+      Made with all my heart
+    </div>
 
     <h1>
       Happy Birthday,<br>
@@ -421,11 +430,13 @@ video {
     </div>
 
   </div>
+
 </section>
 
 <!-- STREAM VIDEO -->
 
 <div id="streamModal" class="modal hidden">
+
   <div class="modal-card">
 
     <div class="eyebrow" style="text-align:center">
@@ -434,33 +445,39 @@ video {
 
     <h2>A little something ♡</h2>
 
-    <video id="birthdayVideo" controls playsinline>
+    <video
+      id="birthdayVideo"
+      controls
+      playsinline
+      preload="metadata">
+      <source src="./video.mp4" type="video/mp4">
+      Your browser does not support video playback.
     </video>
 
     <p class="help">
-      Select your surprise video from your phone.
+      A little memory, made just for you. ♡
     </p>
 
-    <input
-      type="file"
-      id="videoPicker"
-      accept="video/*"
-    >
-
     <div class="actions">
-      <button onclick="closeStream()">Close</button>
+
+      <button onclick="closeStream()">
+        Close
+      </button>
 
       <button class="next" onclick="nextLetter()">
         Next: Your Letter ♡
       </button>
+
     </div>
 
   </div>
+
 </div>
 
 <!-- ROMANTIC LETTER -->
 
 <div id="letterModal" class="modal hidden">
+
   <div class="modal-card">
 
     <h2>Dear Madam Jii...!!♡💫</h2>
@@ -484,20 +501,25 @@ I luvv uhhh sooo muchhhh babyyyyy💋😭.</div>
     </div>
 
     <div class="actions">
-      <button onclick="closeLetter()">Close Letter</button>
+      <button onclick="closeLetter()">
+        Close Letter
+      </button>
     </div>
 
   </div>
+
 </div>
 
 <script>
 
 // INTRO ANIMATION
-// Clock ticks, birthday reveal, then landing page.
 
 setTimeout(() => {
+
   document.getElementById("intro").classList.add("hidden");
+
   document.getElementById("home").classList.remove("hidden");
+
 }, 7000);
 
 
@@ -512,69 +534,73 @@ const letterModal =
 const video =
   document.getElementById("birthdayVideo");
 
-let videoURL = null;
 
 function openStream() {
+
   streamModal.classList.remove("hidden");
+
 }
 
 function closeStream() {
+
   video.pause();
+
   streamModal.classList.add("hidden");
+
 }
 
 function nextLetter() {
+
   closeStream();
+
   openLetter();
+
 }
-
-
-// SELECT VIDEO FROM PHONE
-
-document.getElementById("videoPicker")
-.addEventListener("change", function(e) {
-
-  const file = e.target.files[0];
-
-  if (!file) return;
-
-  if (videoURL) {
-    URL.revokeObjectURL(videoURL);
-  }
-
-  videoURL = URL.createObjectURL(file);
-  video.src = videoURL;
-
-  video.play().catch(() => {});
-});
 
 
 // LETTER FUNCTIONS
 
 function openLetter() {
+
   letterModal.classList.remove("hidden");
+
 }
 
 function closeLetter() {
+
   letterModal.classList.add("hidden");
+
 }
 
 
 // CLOSE MODALS BY TAPPING OUTSIDE
 
 streamModal.addEventListener("click", function(e) {
-  if (e.target === streamModal) closeStream();
+
+  if (e.target === streamModal) {
+    closeStream();
+  }
+
 });
 
 letterModal.addEventListener("click", function(e) {
-  if (e.target === letterModal) closeLetter();
+
+  if (e.target === letterModal) {
+    closeLetter();
+  }
+
 });
 
+
+// ESCAPE KEY
+
 document.addEventListener("keydown", function(e) {
+
   if (e.key === "Escape") {
     closeStream();
     closeLetter();
   }
+
 });
 
 </script>
